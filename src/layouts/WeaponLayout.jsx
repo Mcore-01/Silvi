@@ -3,10 +3,11 @@ import BrandPanel from "../components/BrandPanel"
 import ModifierCard from "../features/weapon/ModifierCard"
 import SlotCard from "../features/weapon/SlotCard"
 import { weapons } from "../data/WeaponData"
+import { modifiers } from "../data/ModifierData"
 import WeaponCard from "../features/weapon/WeaponCard"
 import TabBar from "../components/TabBar"
 import SvgIcon from "../components/SvgIcon"
-import ModifierTab from "../features/weapon/ModifierTab"
+import CardsGrid from "../features/weapon/CardsGrid"
 import { SLOTS } from "../data/Slots"
 function WeaponLayout() {
     const tabs = SLOTS.map(slot => slot.label)
@@ -54,14 +55,14 @@ function WeaponLayout() {
             </div>
             <div className="w-250 flex flex-col gap-2">
                 <TabBar tabNames={tabs} activeTab={activeTab} onChange={setActiveTab}/>
-                {activeTab === 'Оружие' && <div className='flex gap-2 w-200 h-90'>  
-                    {weapons.map(w => 
-                        (<button key={w.id} 
-                            className="min-w-60 min-h-80 cursor-pointer select-none" 
-                            onClick={() => onSelectWeapon(w)}><WeaponCard weapon={ w } />
-                        </button>))}
-                </div>}
-                {SLOTS.map(slot => (activeTab === slot.label && <ModifierTab key={slot.id} modType={slot.id} weaponType={currentWeapon ? currentWeapon.type : undefined} onSelectMod={onSelectMod}/>))}
+                {activeTab === 'Оружие' && <CardsGrid key={'weapon'} 
+                    items={weapons} 
+                    renderCard={(item) => <WeaponCard weapon={item} />}
+                    onSelectCard={onSelectWeapon}/>}
+                {SLOTS.map(slot => (activeTab === slot.label && <CardsGrid key={slot.id} 
+                    items={modifiers.filter(mod => mod.type === slot.id)} 
+                    renderCard={(item) => <ModifierCard modifier={item} />}
+                    onSelectCard={onSelectMod}/>))}
             </div>
         </div>
     )
