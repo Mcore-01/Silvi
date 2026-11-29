@@ -60,7 +60,7 @@ function WeaponLayout() {
                     renderCard={(item) => <WeaponCard weapon={item} />}
                     onSelectCard={onSelectWeapon}/>}
                 {SLOTS.map(slot => (activeTab === slot.label && <CardsGrid key={slot.id} 
-                    items={modifiers.filter(mod => mod.type === slot.id)} 
+                    items={modifiers.filter(mod => mod.type === slot.id && !mod.excludeTypes.includes(currentWeapon?.type))} 
                     renderCard={(item) => <ModifierCard modifier={item} />}
                     onSelectCard={onSelectMod}/>))}
             </div>
